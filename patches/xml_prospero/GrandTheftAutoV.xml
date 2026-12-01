@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>PPSA04264</ID>
+    </TitleID>
+    <Metadata Title="Grand Theft Auto V"
+              Name="Offline Story Mode Startup"
+              Author="tojala1998"
+              PatchVer="1.0"
+              AppVer="01.011.001"
+              ImageBase="0x400000"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="ff 25 92 0b 92 00 68 78 04 00 00 e9 60 b8 ff ff ff 25 8a 0b 92 00 68 79 04 00 00 e9 50 b8 ff ff ff 25 82 0b 92 00 68 7a 04 00 00 e9" Offset="0xf80" Value="833da1c71f02037549833d0033bc00007540833d0ffbdd00067537833d0afbdd0003752e833d05fbdd00017525803d0401300200751c66833d0ac8c400007512803dc5f9dd00017509833db0f9dd0000"/>
+            <Line Type="mask" Address="ff 25 92 0b 92 00 68 78 04 00 00 e9 60 b8 ff ff ff 25 8a 0b 92 00 68 79 04 00 00 e9 50 b8 ff ff ff 25 82 0b 92 00 68 7a 04 00 00 e9" Offset="0xfd0" Value="790c803db4f9dd0000e922d210fd50528b054a60ba0083f80377144869c050010000488d15dfb19402f6040202753a803d5806130200752d833de1c6b600ff7524f605c0b1940202751ff60507b39402"/>
+            <Line Type="mask" Address="ff 25 92 0b 92 00 68 78 04 00 00 e9 60 b8 ff ff ff 25 8a 0b 92 00 68 79 04 00 00 e9 50 b8 ff ff ff 25 82 0b 92 00 68 7a 04 00 00 e9" Offset="0x1020" Value="027516f6054eb4940202750df60595b594020275045a58eb995a58e97ea910fd833de1c61f02117570833d4032bc00037567833d4ffadd0006755e833d4afadd00037555833d45fadd0001754c803d44"/>
+            <Line Type="mask" Address="ff 25 92 0b 92 00 68 78 04 00 00 e9 60 b8 ff ff ff 25 8a 0b 92 00 68 79 04 00 00 e9 50 b8 ff ff ff 25 82 0b 92 00 68 7a 04 00 00 e9" Offset="0x1070" Value="00300200754348833d42c7c40000753966833d40c7c40000752f803db707de00017526833de607de0000781d66f705eb07de0000807412833d1208de00027509833d0d08de0002740d66833d07c7c400"/>
+            <Line Type="mask" Address="ff 25 92 0b 92 00 68 78 04 00 00 e9 60 b8 ff ff ff 25 8a 0b 92 00 68 79 04 00 00 e9 50 b8 ff ff ff 25 82 0b 92 00 68 7a 04 00 00 e9" Offset="0x10c0" Value="00e9bcde85fd4883ec2048c704240100000048c74424080200000048c74424100100000048c7442418000000004889e7e83bdd77fd4883c420ebbe9090909090"/>
+            <Line Type="mask" Address="80 3d 8d 27 cd 03 00 b0 01 75 05 e8 57 15 20 02 80 3d 55 6e 08 05 01 88 05 50 6e 08 05 0f 85 a4" Value="e9822def029090"/>
+            <Line Type="mask" Address="66 83 3d 46 e8 3e 03 00 0f 84 89 03 00 00 48 8d bd 98 fe ff ff c7 85 98 fe ff ff 00 00 00 00 c7" Value="e9c1207a02909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Grand Theft Auto V"
+              Name="Disable Motion Blur"
+              Author="tojala1998"
+              PatchVer="1.0"
+              AppVer="01.011.001"
+              ImageBase="0x400000"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="c7 05 06 3a fa 02 00 00 00 42 c5 f8 11 05 62 30 fa 02 c6 05 fb 39 fa 02 01 89 05 e9 39 fa 02 0f" Value="c705063afa0200000000"/>
+            <Line Type="mask" Address="c5 fa 11 05 e8 d7 f6 02 c5 fa 10 05 54 da 50 02 48 8d 3d dc f2 55 02 e8 48 5d e5 00 c5 fa 11 05" Value="8325e9d7f6020090"/>
+            <Line Type="mask" Address="0f 97 05 76 b4 f6 02 48 85 c9 74 33 48 89 d6 48 89 cf 90 49 89 f8 49 d1 e8 4d 89 c1 49 f7 d1 49" Value="c60576b4f60200"/>
+            <Line Type="mask" Address="c5 fa 11 05 bf b3 f6 02 48 85 c9 74 36 48 89 d6 48 89 cf 0f 1f 40 00 49 89 f8 49 d1 e8 4d 89 c1" Value="8325c0b3f6020090"/>
+        </PatchList>
+    </Metadata>
+</Patch>
