@@ -3,7 +3,16 @@
   <TitleID>
     <ID>CUSA04402</ID>
   </TitleID>
-  <!-- ===================== 01.18 ===================== -->
+  <Metadata AppElf="eboot.bin" AppVer="01.00" PatchVer="1.11" Author="Jao" Note="Changes the engine target from 30 FPS to 60 FPS (PS5 Itemzflow)" Name="60 FPS" Title="Middle-earth: Shadow of War - Definitive Edition">
+    <PatchList>
+        <Line Value="31f690" Address="0x0029902fe" Type="bytes"/>
+    </PatchList>
+  </Metadata>
+    <Metadata AppElf="eboot.bin" AppVer="01.11" PatchVer="01.00" Author="Jao" Note="Changes the engine target from 30 FPS to 60 FPS" Name="60 FPS" Title="Middle-earth: Shadow of War - Definitive Edition">
+    <PatchList>
+        <Line Value="31f690" Address="0x0029902fe" Type="bytes"/>
+    </PatchList>
+  </Metadata>
   <Metadata AppElf="eboot.bin" AppVer="01.18" PatchVer="2.0" Author="Jao, grinard0" Note="Unlocks gameplay to 60 FPS; cutscene videos keep their 30 FPS pace and stay smooth. Tested on PS5 Pro (steady 60); PS5 should behave the same. On PS4 Pro (see issue #330) and PS4, gameplay is expected to stay at 30, most likely because the GPU cannot keep up." Name="60 FPS" Title="Middle-earth: Shadow of War - Definitive Edition">
     <PatchList>
         <Line Value="00000000010000000000000000000000" Address="0x02e56af0" Type="bytes"/>
@@ -37,17 +46,6 @@
   <Metadata AppElf="eboot.bin" AppVer="01.18" PatchVer="1.1" Author="grinard0" Note="Pushes level-of-detail and vegetation switching distances to x3 (stock PS4 Pro value: x1): distant models and foliage stay detailed longer. No measurable cost on PS5 Pro. Costs CPU and GPU on PS4 Pro (High at most) and is not recommended on PS4. Enable only one LOD entry." Name="Higher LOD + Vegetation (Ultra)" Title="Middle-earth: Shadow of War - Definitive Edition">
     <PatchList>
         <Line Value="00004040000040400000404000004040" Address="0x02e56b50" Type="bytes"/>
-    </PatchList>
-  </Metadata>
-  <!-- ===================== 01.00 / 01.11: upstream entries, unchanged ===================== -->
-  <Metadata AppElf="eboot.bin" AppVer="01.00" PatchVer="1.11" Author="Jao" Note="Changes the engine target from 30 FPS to 60 FPS (PS5 Itemzflow)" Name="60 FPS" Title="Middle-earth: Shadow of War - Definitive Edition">
-    <PatchList>
-        <Line Value="31f690" Address="0x0029902fe" Type="bytes"/>
-    </PatchList>
-  </Metadata>
-  <Metadata AppElf="eboot.bin" AppVer="01.11" PatchVer="01.00" Author="Jao" Note="Changes the engine target from 30 FPS to 60 FPS" Name="60 FPS" Title="Middle-earth: Shadow of War - Definitive Edition">
-    <PatchList>
-        <Line Value="31f690" Address="0x0029902fe" Type="bytes"/>
     </PatchList>
   </Metadata>
 </Patch>
