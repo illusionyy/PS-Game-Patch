@@ -8,7 +8,7 @@
       <Line Value="00" Address="0x011e9e5b" Type="bytes"/>
     </PatchList>
   </Metadata>
-  <Metadata AppElf="eboot.bin" AppVer="01.61" PatchVer="1.0" Author="YOUR_GITHUB_USERNAME" Name="60 FPS" Title="Assassin's Creed Origins">
+  <Metadata AppElf="eboot.bin" AppVer="01.61" PatchVer="1.0" Author="cavedog8" Name="60 FPS" Title="Assassin's Creed Origins">
     <PatchList>
       <Line Value="00" Address="0x0129aa4b" Type="bytes"/>
       <Line Value="3c" Address="0x00d98530" Type="bytes"/>
