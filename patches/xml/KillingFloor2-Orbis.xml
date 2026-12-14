@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA02134</ID>
+        <ID>CUSA05179</ID>
+    </TitleID>
+    <Metadata Title="Killing Floor 2" Name="Unlock All Paid DLC" Note="Unlocks Armory Season Pass weapons, paid characters, and cosmetic bundles offline." Author="Akoi89" PatchVer="1.0" AppVer="01.78" AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x023dd484" Value="e95c01000090909090"/>
+            <Line Type="bytes" Address="0x023ddf69" Value="ba01000000eb0d"/>
+        </PatchList>
+    </Metadata>
+</Patch>
