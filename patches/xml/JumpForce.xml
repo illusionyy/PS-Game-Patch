@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA11638</ID>
+        <ID>CUSA11625</ID>
+    </TitleID>
+    <Metadata Title="JUMP FORCE"
+              Name="60 FPS (1x Speed) / 60 FPS (velocidad 1x)"
+              Note="Unlocks 60 FPS at 1x speed. Below 60 FPS the game slows proportionally. / Desbloquea 60 FPS a velocidad 1x. Bajo 60 FPS el juego se ralentiza."
+              Author="AJ"
+              PatchVer="1.0.1"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="48 8b 05 ?? ?? ?? ?? c5 f0 57 c9 c5 fa 10 00 c5 f8 2e c8 73 04 c5 f8 28 d8 c5 f8 28" Value="c70000007042c5fa101890909090" Offset="+11"/>
+            <Line Type="mask" Address="41 8a 86 e8 00 00 00 48 8b 4d c8 88 81 b8 03 00 00 41 8a 86 e9 00 00 00 88 81 b9 03 00 00" Value="b0019090909090" Offset="+17"/>
+        </PatchList>
+    </Metadata>
+</Patch>
