@@ -35,4 +35,49 @@
             <Line Type="bytes" Address="0x0189061f" Value="c3"/>
         </PatchList>
     </Metadata>
+    <Metadata Title="Marvel's Spider-Man"
+              Name="Disable Motion Blur / Desactivar desenfoque de movimiento"
+              Note="Turns off motion blur for a clearer image in motion (visual toggle).\nDesactiva el desenfoque de movimiento para una imagen más nítida (visual)."
+              Author="AJ"
+              PatchVer="1.0"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="c5 f8 11 83 a0 00 00 00 c5 fc 10 05 d4 1e 73 01 c7 03 01 00 00 01 c6 43 04 01" Value="00" Offset="+21"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Marvel's Spider-Man"
+              Name="Reduce Draw Distance (640m) / Reducir distancia de dibujado (640m)"
+              Note="Halves hibernate draw distances (1152/3072 to 640/1536 m); stack all 4 for +FPS.\nReduce distancias de hibernación a la mitad; combina los 4 toggles para ganar FPS."
+              Author="AJ"
+              PatchVer="1.0"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="00 00 8c 42 00 00 16 44 00 00 11 43 00 00 82 42 00 00 40 45 00 00 90 44" Value="0000c04400002044" Offset="+16"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Marvel's Spider-Man"
+              Name="Reduce FX Particles (64m) / Reducir partículas FX (64m)"
+              Note="Cuts FX hibernate distance/cap (256m/3000 to 64m/500); stack all 4 for +FPS.\nReduce distancia y límite de FX (256m/3000 a 64m/500); combina los 4 para ganar FPS."
+              Author="AJ"
+              PatchVer="1.0"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="00 00 80 43 00 00 00 44 00 80 00 00 00 00 00 00" Value="00008042" Offset="0"/>
+            <Line Type="mask" Address="48 b8 01 00 00 01 00 01 00 00 48 b9 b8 0b 00 00" Value="f401" Offset="+12"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Marvel's Spider-Man"
+              Name="Reduce Ambient Animation Distance (64m) / Reducir animación ambiental (64m)"
+              Note="Halves ambient NPC animation fade distance (128 to 64 m); stack all 4 for +FPS.\nReduce a la mitad la distancia de animación ambiental (128 a 64 m); combina los 4."
+              Author="AJ"
+              PatchVer="1.0"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="00 00 00 43 48 ba 00 00 80 3f 04 00 00 00" Value="8042" Offset="+2"/>
+        </PatchList>
+    </Metadata>
 </Patch>
