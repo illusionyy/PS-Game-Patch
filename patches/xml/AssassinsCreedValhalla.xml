@@ -9,7 +9,7 @@
       <Line Value="31f69090" Address="0x04e0c60a" Type="bytes"/>
     </PatchList>
   </Metadata>
-  <Metadata AppElf="eboot.bin" AppVer="mask" PatchVer="1.0" Author="AJ, Jao" Name="60 FPS" Title="Assassin's Creed Valhalla" Note="Unlocks 60 FPS (1x speed; hardware-limited ~30-51 FPS in gameplay).">
+  <Metadata AppElf="eboot.bin" AppVer="mask" PatchVer="1.0" Author="AJ, Jao" Name="60 FPS" Title="Assassin's Creed Valhalla" Note="Unlocks 60 FPS (1x speed; hardware-limited ~30-48 FPS in gameplay).">
     <PatchList>
       <Line Value="31f69090" Address="41 8b 75 18 41 89 76 2c 41 8b 7e 18" Offset="0" Type="mask"/>
     </PatchList>
