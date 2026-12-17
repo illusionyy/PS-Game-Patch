@@ -31,4 +31,78 @@
             <Line Type="bytes" Address="0x04023fdc" Value="c3"/>
         </PatchList>
     </Metadata>
+    <Metadata Title="Marvel's Spider-Man Miles Morales"
+              Name="60 FPS Unlock / Desbloquear 60 FPS"
+              Note="Unlocks 60 FPS. Port of illusion's 01.09 patch. / Desbloquea 60 FPS. Port del parche 01.09 de illusion."
+              Author="AJ, illusion"
+              PatchVer="1.0.2"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="52 65 6e 64 65 72 50 69 70 65 6c 69 6e 65 3a 3a 57 61 69 74 46 6f 72 00 00 00 70 42 00 00 f0 41 00 00 70 42 00 00 f0 41" Value="00007042" Offset="+36"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Marvel's Spider-Man Miles Morales"
+              Name="Disable Motion Blur / Desactivar desenfoque de movimiento"
+              Note="Turns off motion blur. / Desactiva el desenfoque de movimiento."
+              Author="AJ"
+              PatchVer="1.0.2"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="48 b8 01 00 00 01 01 00 00 00 c5 f8 10 0d 7b 3c e1 01" Value="00" Offset="+5"/>
+            <Line Type="mask" Address="c6 43 02 00 e9 f3 04 00 00 c6 43 03 01 e9 ea 04 00 00 c6 43 04 01" Value="00" Offset="+12"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Marvel's Spider-Man Miles Morales"
+              Name="Reduce Draw Distance (640m) / Reducir distancia de dibujado (640m)"
+              Note="Draw distance 1280m to 640m: fewer stutters. / Distancia de dibujado 1280m a 640m: menos tirones."
+              Author="AJ"
+              PatchVer="1.0.2"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="00 00 00 00 00 00 00 00 00 00 11 43 00 00 82 42 00 00 a0 45 00 00 a0 45 00 00 a0 44 00 00 a0 44 ?? ?? ?? ?? ?? ?? ?? ??" Value="0000204400002044" Offset="+24"/>
+            <Line Type="mask" Address="c7 43 34 00 00 a0 44 e9 30 04 00 00 c7 43 38 00 00 a0 44" Value="00002044" Offset="+3"/>
+            <Line Type="mask" Address="c7 43 34 00 00 ?? 44 e9 30 04 00 00 c7 43 38 00 00 a0 44" Value="00002044" Offset="+15"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Marvel's Spider-Man Miles Morales"
+              Name="Reduce Off-Screen Draw Distance (150m) / Reducir distancia fuera de pantalla (150m)"
+              Note="Off-screen distance 300m to 150m: fewer stutters. / Distancia fuera de pantalla 300m a 150m: menos tirones."
+              Author="AJ"
+              PatchVer="1.0.2"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="00 00 00 00 00 00 00 00 00 00 11 43 00 00 82 42 00 00 a0 45 00 00 a0 45 ?? ?? ?? ?? ?? ?? ?? ?? 00 00 96 43 00 00 96 43" Value="0000164300001643" Offset="+32"/>
+            <Line Type="mask" Address="c7 43 3c 00 00 96 43 e9 18 04 00 00 c7 43 40 00 00 96 43" Value="00001643" Offset="+3"/>
+            <Line Type="mask" Address="c7 43 3c 00 00 ?? 43 e9 18 04 00 00 c7 43 40 00 00 96 43" Value="00001643" Offset="+15"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Marvel's Spider-Man Miles Morales"
+              Name="Reduce GPU Particles / Reducir partículas GPU"
+              Note="GPU particles 32768 to 16384: more FPS in combat. / Partículas GPU 32768 a 16384: más FPS en combate."
+              Author="AJ"
+              PatchVer="1.0.2"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="00 00 c8 42 80 00 00 00 00 80 00 00 00 03 00 00 00 00 80 44 00 00 00 46" Value="00400000" Offset="+8"/>
+            <Line Type="mask" Address="c7 83 bc 00 00 00 00 80 00 00 e9 6b 02 00 00" Value="00400000" Offset="+6"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Marvel's Spider-Man Miles Morales"
+              Name="Reduce Ambient Animation Distance (64m) / Reducir animación ambiental (64m)"
+              Note="Distant NPC animation 128m to 64m: less CPU load. / Animación de NPCs lejanos 128m a 64m: menos CPU."
+              Author="AJ"
+              PatchVer="1.0.2"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="48 b8 00 00 00 43 00 00 80 3f 48 89 47 64" Value="00008042" Offset="+2"/>
+            <Line Type="mask" Address="70 3a e1 01 48 89 47 5c 48 b8 00 00 00 43 00 00 80 3f 48 89 47 64" Value="00008042" Offset="+10"/>
+            <Line Type="mask" Address="c7 43 64 00 00 00 43 e9 a0 03 00 00" Value="00008042" Offset="+3"/>
+        </PatchList>
+    </Metadata>
 </Patch>
