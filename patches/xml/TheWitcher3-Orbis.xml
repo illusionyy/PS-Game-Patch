@@ -49,4 +49,15 @@
             <Line Type="bytes" Address="0x0131aa56" Value="0f85"/>
         </PatchList>
     </Metadata>
+    <Metadata Title="The Witcher 3 GOTY"
+              Name="60 FPS Unlock (4.06)"
+              Author="CUSA05571 adaptation of illusion / Arksama001-PHU"
+              PatchVer="1.1"
+              AppVer="mask"
+              AppElf="eboot.bin"
+              Note="Confirmed in gameplay on PS4 Pro with CUSA05571 GOTY 4.06. Actual FPS varies.">
+        <PatchList>
+            <Line Type="mask" Address="be 01 00 00 00 e8 5a a8 bc 00 85 c0 0f 85 e1 01 00 00" Offset="+1" Value="00"/>
+        </PatchList>
+    </Metadata>
 </Patch>
