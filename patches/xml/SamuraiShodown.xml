@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA15963</ID>
+    </TitleID>
+    <Metadata Title="SAMURAI SHODOWN" Name="DLC Character Ownership" Author="Toccata" PatchVer="1.0" AppVer="02.46" AppElf="eboot.bin" isEnabled="true">
+        <PatchList>
+            <Line Type="bytes" Address="0x00ca1556" Value="9090"/>
+            <Line Type="bytes" Address="0x00ca157b" Value="e915ffffff90"/>
+            <Line Type="bytes" Address="0x00ca125d" Value="9090"/>
+            <Line Type="bytes" Address="0x00ca134f" Value="9090"/>
+        </PatchList>
+    </Metadata>
+</Patch>
