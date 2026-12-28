@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patch>
+    <!-- Both options change the same render scale. Enable only one. -->
+    <Metadata Title="Metaphor: ReFantazio"
+              Name="Internal Resolution 1080p"
+              Note="Renders the 3D scene at 1920x1080. Enable only one internal resolution patch."
+              Author="Codex"
+              PatchVer="1.0"
+              AppVer="01.013.000"
+              ImageBase="0x01000000"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x029A256C" Value="0000003f"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Metaphor: ReFantazio"
+              Name="Internal Resolution 1440p"
+              Note="Renders the 3D scene at 2560x1440. Enable only one internal resolution patch."
+              Author="Codex"
+              PatchVer="1.0"
+              AppVer="01.013.000"
+              ImageBase="0x01000000"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x029A256C" Value="abaa2a3f"/>
+        </PatchList>
+    </Metadata>
+</Patch>
