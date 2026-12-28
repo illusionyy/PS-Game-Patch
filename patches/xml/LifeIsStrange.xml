@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA01435</ID>
+    </TitleID>
+    <Metadata Title="Life is Strange"
+              Name="60 FPS Unlock"
+              Note="60 FPS Unlock"
+              Author="BENOSHITO"
+              PatchVer="1.0"
+              AppVer="01.07"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x00c874e4" Value="9090"/>
+        </PatchList>
+    </Metadata>
+</Patch>
