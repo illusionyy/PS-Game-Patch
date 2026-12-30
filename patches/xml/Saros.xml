@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <TitleID>
+    <ID>PPSA07631</ID>
+  </TitleID>
+  <Metadata Title="Saros" Name="Unlocked frame rate (120 Hz output)" Note="Experimental. Needs a 120 Hz screen, best with VRR. Restart the game after switching." Author="yogesh1239" PatchVer="0.2" AppVer="01.005.002" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="83 c3 58 83 3b 00 0f 95 c1 b8 3c 00 00 00 84 c9 74 06 8b 05 ea e9 03 08 49 8b 0c 24 48 3b 4d d8" Offset="16" Value="9090" />
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Saros" Name="Lower automatic resolution (aims at 90 instead of 60)" Note="Use it together with the unlocked frame rate. The picture gets softer in heavy scenes. Restart the game after switching." Author="yogesh1239" PatchVer="0.2" AppVer="01.005.002" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="05 58 db 92 02 4c 8b 25 8d 24 be 04 c5 fa 58 05 b5 ca 92 02 c5 fa 59 c1 c5 fa 11 43 14 3d 02 00" Offset="16" Value="75789202" />
+    </PatchList>
+  </Metadata>
+</Patch>
