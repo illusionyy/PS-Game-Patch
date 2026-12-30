@@ -2,6 +2,7 @@
 <Patch>
     <TitleID>
         <ID>CUSA05333</ID>
+        <ID>CUSA05486</ID>
     </TitleID>
     <Metadata Title="Skyrim"
               Name="60 FPS Unlock"
@@ -24,4 +25,28 @@
             <Line Type="bytes32" Address="0x016695af" Value="0x000002d0"/>
         </PatchList>
     </Metadata>
+    <Metadata Title="Skyrim"
+              Name="60 FPS Unlock"
+              Note="Sets the default of iVSyncPresentInterval:Display from 2 to 1."
+              Author="illusion, helvecior"
+              PatchVer="1.0"
+              AppVer="01.30"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes32" Address="0x01433ec1" Value="0x00000001"/>
+            <Line Type="bytes32" Address="0x01433f20" Value="0x00000001"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Skyrim"
+              Name="Resolution Patch (720p for Base)"
+              Author="illusion, helvecior"
+              PatchVer="1.0"
+              AppVer="01.30"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes32" Address="0x016f4b80" Value="0x00000500"/>
+            <Line Type="bytes32" Address="0x016f4b84" Value="0x000002d0"/>
+        </PatchList>
+    </Metadata>
 </Patch>
+ 

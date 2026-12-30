@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <TitleID>
+    <ID>CUSA00717</ID>
+  </TitleID>
+  <Metadata
+    Title="Detroit Become Human"
+    Name="60 FPS Unlock (v1.08)"
+    Note="Unlocks frame rate to 60 FPS"
+    Author="YourName"
+    PatchVer="1.0"
+    AppVer="01.08"
+    AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x019ae953" Value="41c785909f050002000000"/>
+      <Line Type="bytes" Address="0x019afbfb" Value="9090"/>
+      <Line Type="bytes" Address="0x019afc0f" Value="4030f690"/>
+    </PatchList>
+  </Metadata>
+  <Metadata
+    Title="Detroit Become Human"
+    Name="120 FPS"
+    Note="Also activate VideoOut for 120Hz in the patch manager settings"
+    Author="YourName,Joey85"
+    PatchVer="1.0"
+    AppVer="01.08"
+    AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x019ae953" Value="41c785909f050002000000"/>
+      <Line Type="bytes" Address="0x019afbfb" Value="9090"/>
+      <Line Type="bytes" Address="0x019afc0f" Value="4030f690"/>
+      <Line Type="bytes" Address="0x019b2091" Value="41 b9 00"/>
+      <Line Type="bytes" Address="0x019afc56" Value="41 b9 00"/>
+    </PatchList>
+  </Metadata>
+  <Metadata
+    Title="Detroit Become Human"
+    Name="Disable Error Dialogs (v1.08)"
+    Note="Skips system error dialogs opened by the game (e.g. NW-31201-7 when PSN is unreachable)"
+    Author="Baxinator,Claude"
+    PatchVer="1.0"
+    AppVer="01.08"
+    AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="bytes" Address="0x00861e68" Value="eb56"/> <!-- call sceErrorDialogInitialize -> jmp to next queued error -->
+    </PatchList>
+  </Metadata>
+</Patch>

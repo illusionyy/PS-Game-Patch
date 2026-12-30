@@ -838,4 +838,25 @@
             <Line Type="bytes" Address="0x1a64893" Value="41c686c500000001" />
         </PatchList>
     </Metadata>
+    <Metadata Title="Elden Ring"
+        Name="Resolution Patch (1080p for Pro)"
+        Author="illusion,BestPig,Phrost1338"
+        PatchVer="1.0"
+        AppVer="01.24"
+        AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x1E2D5F9" Value="c705b9a6020280070000" />
+            <Line Type="bytes" Address="0x1E2D603" Value="c705b3a6020238040000" />
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Elden Ring"
+        Name="Skip Intro Logos"
+        Author="illusion,BestPig,Phrost1338"
+        PatchVer="1.0"
+        AppVer="01.24"
+        AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x1A66C23" Value="41c686c500000001" />
+        </PatchList>
+    </Metadata>
 </Patch>
