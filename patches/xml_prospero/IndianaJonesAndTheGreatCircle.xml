@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>PPSA26786</ID>
+    </TitleID>
+    <Metadata Title="Indiana Jones and The Great Circle"
+              Name="120Hz/fps quality mode"
+              Author="Joey85"
+              PatchVer="1.0"
+              AppVer="01.015.000"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x02ea8b55" Value="be 0f 00 00 00"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Indiana Jones and The Great Circle"
+              Name="120Hz/fps performance mode"
+              Author="Joey85"
+              PatchVer="1.0"
+              AppVer="01.015.000"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x02ea8b10" Value="90 90"/>
+            <Line Type="bytes" Address="0x02ea8d37" Value="eb 25"/>
+        </PatchList>
+    </Metadata>
+</Patch>
