@@ -9,4 +9,9 @@
       <Line Type="mask" Address="8b 05 68 a8 b8 0b 31 c9 ff c8 3d 2c 01 00 00 48 8d 05 f4 03 92 09 0f 92 c1 c5 fa 59 0c 88 48 8b 05 35 dd b8 0b c5" Offset="25" Value="c5f828c890" />
     </PatchList>
   </Metadata>
+  <Metadata Title="Assassin's Creed Black Flag Resynced" Name="Lower automatic resolution (aims at 90 fps)" Note="Use with the frame rate entry, in Performance mode only. Restart the game after switching." Author="yogesh1239" PatchVer="0.1" AppVer="01.006.038" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="50 60 c5 fa 10 05 2d 77 37 09 c5 fa 5e 9d 38 ff ff ff 48 8b 3d 6a 8c cf 0b 48 85 ff 74 16 48 8b" Offset="10" Value="c5fa5e1d1d0f2e09" />
+    </PatchList>
+  </Metadata>
 </Patch>
