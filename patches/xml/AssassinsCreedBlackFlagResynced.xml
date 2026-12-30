@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <TitleID>
+    <ID>PPSA28183</ID>
+  </TitleID>
+  <Metadata Title="Assassin's Creed Black Flag Resynced" Name="Unlocked frame rate (120 Hz output)" Note="PS5 Pro, Performance mode. Experimental. Restart the game after switching. Needs a 120 Hz display." Author="yogesh1239" PatchVer="0.1" AppVer="01.006.038" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="b9 78 00 00 00 be 3c 00 00 00 48 8b 05 d7 ff 8c 0a 8b 40 34 3d 8b 13 00 00 0f 44 f1 3d 92 13 00 00 0f 44 f1 83 3d bd dd fd 09 00 0f 84 a1 00 00 00 48 8b 05 d0 cd 90 0a 31 d2 48 8b 40 10 c4 e1 fa 2c 48 24 89 f0 f7 f1" Offset="0" Value="be3c000000488b05dcff8c0a8b40342d9113000083f801770201f6833dc6ddfd09000f84aa000000488b05d9cd900a488b4010c5fa2c48246a015883f93c730831d289f0f7f19090" />
+      <Line Type="mask" Address="8b 05 68 a8 b8 0b 31 c9 ff c8 3d 2c 01 00 00 48 8d 05 f4 03 92 09 0f 92 c1 c5 fa 59 0c 88 48 8b 05 35 dd b8 0b c5" Offset="25" Value="c5f828c890" />
+    </PatchList>
+  </Metadata>
+</Patch>
