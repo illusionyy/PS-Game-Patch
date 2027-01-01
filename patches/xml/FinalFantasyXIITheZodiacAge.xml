@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA05532</ID>
+    </TitleID>
+    <Metadata Title="Final Fantasy XII The Zodiac Age"
+              Name="60 FPS"
+              Note="Runs the game at 60 steps per second with movement, animation, battle, effects, camera and cutscene timing corrected, so the game speed stays normal. Needs a 60Hz output. Do not combine with other frame rate patches."
+              Author="sklcpa"
+              PatchVer="1.0"
+              AppVer="01.08"
+              AppElf="eboot.bin">
+        <PatchList>
+            <!-- display: flip every refresh instead of every second one -->
+            <Line Type="bytes" Address="0x00646204" Value="bf01000000909090909090"/>
+            <!-- display: wait for one refresh per frame instead of two -->
+            <Line Type="bytes" Address="0x004f9241" Value="01000000"/>
+            <Line Type="bytes" Address="0x005d36b5" Value="01000000"/>
+            <Line Type="bytes" Address="0x005d3d28" Value="01000000"/>
+            <Line Type="bytes" Address="0x005d3d63" Value="01000000"/>
+            <!-- game clock and frame count: 1 a step instead of 2 -->
+            <Line Type="bytes" Address="0x00646231" Value="01"/>
+            <Line Type="bytes" Address="0x006463c6" Value="01"/>
+            <!-- interface timers: amounts per step halved -->
+            <Line Type="bytes" Address="0x00ec0728" Value="8988883c"/>
+            <Line Type="bytes" Address="0x00ec0768" Value="8988883c"/>
+            <Line Type="bytes" Address="0x00ec078c" Value="8988883c"/>
+            <Line Type="bytes" Address="0x00ec0774" Value="cdcc4c3d"/>
+            <Line Type="bytes" Address="0x00ec0794" Value="cdcc4c3d"/>
+            <Line Type="bytes" Address="0x01170204" Value="0000003f"/>
+            <!-- new code used by the changes below -->
+            <Line Type="bytes" Address="0x027a9000" Value="c5fa5905280f0000c5fa11059030a400c3662e0f1f8400000000000f1f440000c5fa5905080f0000c5fa1105d8bf8f00c3662e0f1f8400000000000f1f440000"/>
+            <Line Type="bytes" Address="0x027a9040" Value="56e83a0ae0fd5e488d0d1e100000b80d0000003b3174094883c104ffc875f4c3c5fa5905c80e0000c30f1f8000000000c5fa5905b80e00008a4f03c5f057c9e9"/>
+            <Line Type="bytes" Address="0x027a9080" Value="9370e1fd662e0f1f8400000000006690c5fa5905980e00008a4f03c5f057c9e9d370e1fd662e0f1f8400000000006690c5fa5905780e00008a4f03c5f057c9e9"/>
+            <Line Type="bytes" Address="0x027a90c0" Value="1371e1fd662e0f1f8400000000006690c5fa5905580e0000c5fa11406cc36690c5fa5905480e0000c5f057c9c5f82ec1e9c38de1fd662e0f1f84000000000090"/>
+            <Line Type="bytes" Address="0x027a9100" Value="c5fa5905280e0000c5fa11402cc36690c5fa10407cc5fa5905130e0000c36690c5fa5905080e0000c4c17a1187e4000000c3662e0f1f8400000000000f1f4000"/>
+            <Line Type="bytes" Address="0x027a9140" Value="c5f82ecc0f46c1c5fa58c8c5f82eccc331c085f60f48f08d743602488b87b8000000488b80f0000000c3660f1f440000c5fa58c0c5fa2cc8488b80f0000000c3"/>
+            <Line Type="bytes" Address="0x027a9180" Value="c5f258d1c5fa5fc2890536db9000c390c5f2590d980d0000c5fa1045fcc36690c5f2590d880d0000c5fa1045f4c36690c5fa5905780d0000c5fa118740030000"/>
+            <Line Type="bytes" Address="0x027a91c0" Value="e903a905fe662e0f1f84000000000090c5fa10829c000000c5fa5905500d0000c3662e0f1f8400000000000f1f440000c5f857c0c5fa2ac1c5fa5c05300d0000"/>
+            <Line Type="bytes" Address="0x027a9200" Value="c3662e0f1f8400000000000f1f440000c5f857c0c5fa2ac0c5fa5805100d0000c3662e0f1f8400000000000f1f440000817820000070417409c5f82e050f0600"/>
+            <Line Type="bytes" Address="0x027a9240" Value="00c3c5fa2c480cc5f22ac9c5f82e480cc3662e0f1f8400000000000f1f440000817820000070417405c5fa59401cc390817820000070417406c5fa59401cc30f"/>
+            <Line Type="bytes" Address="0x027a9280" Value="b74816c5f22ac9c5f82ec17604c5f857c0c3662e0f1f8400000000000f1f400001d7ffc1894b04ffc1d1e9c30f1f4000c5fa594208c5fa5905730c0000c36690"/>
+            <Line Type="bytes" Address="0x027a92c0" Value="c5fa104208c5fa5905630c0000c366904883ec08e8279ef1fd01c04883c408c34883ec08e837a4f1fd01c04883c408c35389fb83ff017f33e81306e1fd3d2401"/>
+            <Line Type="bytes" Address="0x027a9300" Value="000074273d1403000074102d21010000a9efffffff741489d85bc3e8404ae1fd3dcc010000750489d85bc38d041b5bc341f7c6010000007508418b472c4489f6"/>
+            <Line Type="bytes" Address="0x027a9340" Value="c34883c408e921a016fe660f1f440000837dd002750941f6442440017501c34883c408e9c984f5fd0f1f840000000000c5fa2cf0f7c6010000007423498b4d20"/>
+            <Line Type="bytes" Address="0x027a9380" Value="0fb6494483e96783f90d7713b81b3400000fa3c873094883c408e942a2f6fd418b454cc3662e0f1f840000000000669041f64540017508418b85f0010000c348"/>
+            <Line Type="bytes" Address="0x027a93c0" Value="83c408e915a2f6fd0f1f840000000000f64340017409c5f8108330040000c34883c408e98280f8fd0f1f840000000000f64340017409c5f8108330040000c348"/>
+            <Line Type="bytes" Address="0x027a9400" Value="83c408e95c71fcfd0f1f840000000000488dbb40010000418b75448a8330020000d0e824033c02750a41837d4800740383e6fec3662e0f1f8400000000006690"/>
+            <Line Type="bytes" Address="0x027a9440" Value="c5ea5915e80a0000c5f2590de00a0000c5fa5905d80a0000c4c16a589580000000c3662e0f1f8400000000000f1f40008b4714837f040074098b832402000089"/>
+            <Line Type="bytes" Address="0x027a9480" Value="47148983240200004883ec08e8ffc90cfe4883c408f6434401750c8b8344020000898324020000c30f1f8400000000004863430485c0744c83bb14feffff0074"/>
+            <Line Type="bytes" Address="0x027a94c0" Value="43f68314feffff01753a4883c408488b8550ffffffc5f81000488b8558ffffffc5f81183b0000000c5f81000c5f81183b0020000837b04017505e95cdd0cfee9"/>
+            <Line Type="bytes" Address="0x027a9500" Value="29d70cfe48ffc0c30f1f840000000000410fb74d0685c974104180750580780e4883c408e92d24d6fd41804d0580c39041807d0500790ac4c17c108530030000"/>
+            <Line Type="bytes" Address="0x027a9540" Value="c34883c408e9ac24d6fd660f1f44000049638560feffff85c07431418075240141f6452401752a48ffc831c9c4c17810840d10ffffffc4c17811840d00ffffff"/>
+            <Line Type="bytes" Address="0x027a9580" Value="83c11081f9f000000075e1c341c6452401c3662e0f1f8400000000000f1f4000668b8b6e0800006601c9c3668b83700800006601c0c3668b8bde0800006601c9"/>
+            <Line Type="bytes" Address="0x027a95c0" Value="c3668b83e00800006601c0c3668b8bbc0200006601c9c3668b83be0200006601c0c3668b8b800200006601c9c3668b83820200006601c0c3668b8bc802000066"/>
+            <Line Type="bytes" Address="0x027a9600" Value="01c9c3668b83ca0200006601c0c3669001c039c87701c34883c408e9048709fe01c039c87701c34883c408e9d1a109fe8a5301c1e910ffc101f60fb7c939f177"/>
+            <Line Type="bytes" Address="0x027a9640" Value="1d66894b027405e914a8f6fd88d180f101884b01f6c20175eee9fda7f6fd66c743020100f6c20174deebee0f1f440000c5fa5905b8080000c5fa584320c36690"/>
+            <Line Type="bytes" Address="0x027a9680" Value="85c974048d4c09ff6643898c2ec4000000c3662e0f1f8400000000000f1f4000488d05b9cfd517488b08f68178030000f0741980b17a03000001f6817a030000"/>
+            <Line Type="bytes" Address="0x027a96c0" Value="0174094883c408e984e016fec30f1f008a805616000000c0c30f1f800000000001c0c5fa2ac0c5f25ec0c30f1f440000c4c17c114720baffff0000410fb74f28"/>
+            <Line Type="bytes" Address="0x027a9700" Value="01c939d10f47ca6641894f28410fb74f2a01c939d10f47ca6641894f2ac366900fb7836c06000084c0741c35008000006689836c060000a90080000074094883"/>
+            <Line Type="bytes" Address="0x027a9740" Value="c408e9097d03fec30f1f8400000000004863ce01d2c3662e0f1f840000000000c5fa5905c8070000c4a17a114423f0c3c5e25edcc5ea59dbc5e2591db0070000"/>
+            <Line Type="bytes" Address="0x027a9780" Value="c3662e0f1f8400000000000f1f440000438b8c2ea000000083f9017c2df60590f99100017424c5fa118518ffffff4c8bbd08ffffff4b8d742f204889b528ffff"/>
+            <Line Type="bytes" Address="0x027a97c0" Value="ff4883c408e9eece15fec30f1f44000081fab40000007c05e9e4e915fee916ed15fe662e0f1f8400000000000f1f4000f6053df99100017502fec88881b40000"/>
+            <Line Type="bytes" Address="0x027a9800" Value="00c3662e0f1f8400000000000f1f400080730740f64307407502fec1884b06c380730740f64307407503fe4306e9b9ddd7fd662e0f1f8400000000000f1f4000"/>
+            <Line Type="bytes" Address="0x027a9840" Value="00007041000080bf000080bf000080bf0000f041f605f9705400017405e9aef105fec3662e0f1f8400000000000f1f00837f50007409f605d7705400017405e9"/>
+            <Line Type="bytes" Address="0x027a9880" Value="2c5dd7fdc3662e0f1f84000000000090f605bd705400017405e98273d7fdc390f605ad705400017405e95288d7fdc390f6059d705400017405e9727fd7fdc390"/>
+            <Line Type="bytes" Address="0x027a98c0" Value="f6058d705400017405e912fe05fec390f6057d705400017405e99252d7fdc390f6056d705400017405e9e212d7fdc390f6055d705400017405e9b210d7fdc390"/>
+            <Line Type="bytes" Address="0x027a9900" Value="c5fa590528060000c5fa1145c0c36690c5fa104674c5fa590513060000c36690c5fa104774c5fa590503060000c36690c5fa104b1cc5f2590df3050000c36690"/>
+            <Line Type="bytes" Address="0x027a9940" Value="c5fa104b20c5f2590de3050000c36690c5fa104314c5fa5905d3050000c36690c5fa10432cc5fa5905c3050000c36690c4c17a10442434c5fa5905b1050000c3"/>
+            <Line Type="bytes" Address="0x027a9980" Value="c4c17a10442424c5fa5905a1050000c385db740df605b96f54000174044889dfc34883c408e9f6ea05fe660f1f440000c5d2592d78050000c5d25828c5f82e2d"/>
+            <Line Type="bytes" Address="0x027a99c0" Value="5cb69cfec3662e0f1f84000000000090c4e1fa2cf301f6c30f1f840000000000c4e1fa2cf401f6c30f1f840000000000c4e1fa2cd401d2c30f1f840000000000"/>
+            <Line Type="bytes" Address="0x027a9a00" Value="01db89580466c7401c0100c30f1f4000410fbe8657040000f605356f5400017402ffc0c3662e0f1f8400000000006690410fbe8656040000f605156f54000174"/>
+            <Line Type="bytes" Address="0x027a9a40" Value="02ffc0c3662e0f1f8400000000006690f605fd6e5400017402fec00fbec8c3908a830e040000f605e76e5400017402fec0c3662e0f1f8400000000000f1f4000"/>
+            <Line Type="bytes" Address="0x027a9a80" Value="f605cd6e5400017406fec90fb6c0c331c0c3662e0f1f8400000000000f1f4000f605ad6e540001740ae8222206fee9eda806fe4989f04531c94531dbe8170100"/>
+            <Line Type="bytes" Address="0x027a9ac0" Value="004981fb00a00000777d4983c3204983e3f04c29dc4989e34c8b45c841b901000000e8f100000049c70300000000488b7dd0488b75c8e8d52106fe4989e3c4e2"/>
+            <Line Type="bytes" Address="0x027a9b00" Value="79180d29040000498b034885c07438418b4b0841837b0c03752231d239ca731cc5f810441010c4c17858441320c5f859c1c5f81144101083c250ebe04d8d5c0b"/>
+            <Line Type="bytes" Address="0x027a9b40" Value="1f4983e3f0ebc0e954a806fe0f1f4000488d4d804839cc74244989e3498b3b4885ff7415418b4b08498d73104d8d5c0b1f4983e3f0f3a4ebe3488d6580410fb6"/>
+            <Line Type="bytes" Address="0x027a9b80" Value="442404e9c9a806fe0f1f84000000000085c97e2c4585c9741e49890341894b0845894b0c498d7b104889c64d8d5c0b1f4983e3f0f3a4c34d8d5c0b1f4983e3f0"/>
+            <Line Type="bytes" Address="0x027a9bc0" Value="c383ffff74fa85d27ef6e831ccc8fd4885c074ec89d1ebb84c89c0b930000000e8abffffff410fb6106bd240418b7808e8ccffffff410fb60085c07465534156"/>
+            <Line Type="bytes" Address="0x027a9c00" Value="89c3418b7808e8f5cbc8fd4989c6410fb656036bd250418b7e04478d0c49e89effffff4183e101410fb75626418b7e20e88cffffff410fb75626418b7e28e87e"/>
+            <Line Type="bytes" Address="0x027a9c40" Value="ffffff410fb6562583e27f6bd250418b7e2ce86affffff4983c640ffcb75af415e5b410fb650036bd220418b780ce84effffff410fb650046bd240418b7810e8"/>
+            <Line Type="bytes" Address="0x027a9c80" Value="3dffffff410fb650056bd250418b7814e82cffffff410fb650066bd250418b7818e81bffffff410fb650076bd260418b781ce80affffff410fb650286bd24041"/>
+            <Line Type="bytes" Address="0x027a9cc0" Value="8b7824e8f9feffffc30f1f8000000000f6057d6c5400017405e962be06fec390f6056d6c5400017405e9e21f06fec390c5f258c9c4c17a110fc3660f1f440000"/>
+            <Line Type="bytes" Address="0x027a9d00" Value="c5f2590d28020000c5fa114dccc36690c5fa105028c5ea591513020000c36690c5fa105824c5e2591d03020000c36690c57a103d4c020000c441025cbf980000"/>
+            <Line Type="bytes" Address="0x027a9d40" Value="00c4410857f6c441025ffec4410251ffc57a10352c020000c4410a5cffc4c17a59c7c3662e0f1f8400000000000f1f00f605dd6b540001740380c23c80e23cc3"/>
+            <Line Type="bytes" Address="0x027a9d80" Value="458b460889de4501c0c3660f1f4400008b4b0cc5fa100301c9c3660f1f440000f605ad6b540001740afe4bd17505e9a449f1fde9584af1fd0f1f840000000000"/>
+            <Line Type="bytes" Address="0x027a9dc0" Value="c5fa590568010000c4a17a588433d8000000c3662e0f1f8400000000000f1f00c5fa590548010000c4a17a588433dc000000c3662e0f1f8400000000000f1f00"/>
+            <Line Type="bytes" Address="0x027a9e00" Value="c5fa590528010000c4a17a588433e0000000c3662e0f1f8400000000000f1f00c5fa590508010000c4a17a588433e4000000c3662e0f1f8400000000000f1f00"/>
+            <Line Type="bytes" Address="0x027a9e40" Value="c5fa5905e8000000c4a17a588433e8000000c3662e0f1f8400000000000f1f00c5fa5905c8000000c4a17a588433ec000000c3662e0f1f8400000000000f1f00"/>
+            <Line Type="bytes" Address="0x027a9e80" Value="c5fa5905a8000000c4a17a588433f0000000c3662e0f1f8400000000000f1f00c5fa590588000000c4a17a588433f4000000c3662e0f1f8400000000000f1f00"/>
+            <Line Type="bytes" Address="0x027a9ec0" Value="01f601d2897710895714c30f1f44000083f8020f851b7517fef60554f29100010f84e57417fee99f6e17fe0f1f4400008b0dc2630400010831c0c30f1f440000"/>
+            <Line Type="bytes" Address="0x027a9f00" Value="448b35b1630400c30f1f840000000000813d46839200881300000f834010f5fdc3662e0f1f8400000000000f1f4400000000003f000058435077d63dabaaaa3d"/>
+            <Line Type="bytes" Address="0x027a9f40" Value="8e3d9a3c0ea0b13c9362c4bb70c41c40f304353fe9dc723fbd1b8f40b369c23bb369c2bba2b51a3ca2b51abcebd94e41a330893da6922b3dcdcc4c3d00002042"/>
+            <Line Type="bytes" Address="0x027a9f80" Value="0000f0420000803ff404353e000000bf0000803ecdccccbd859c7d3d6f12033a6f12833acdcccc3a35fa0e3c0ad7233cdddd5d3c0f3e783c0000803c022b873c"/>
+            <Line Type="bytes" Address="0x027a9fc0" Value="35fa8e3ccdcccc3c0f3ef83ccdcc4c3d398e633d0000803d7eaaaa3dabaaaa3dc3b8b23d398ee33defeeee3d0000003e7cd9203ec3f5283e5077563e8523663e"/>
+            <Line Type="bytes" Address="0x027aa000" Value="0000803e00002041000040410000b0410000c0410000f0410000f04200003443dddd5dbc0f3e78bc0f3ef8bccdcc4cbd398e63bdabaaaabdcdccccbdc3f528be"/>
+            <Line Type="bytes" Address="0x027aa040" Value="abaa2abe000080be000080bde02ee541233a693fe9dc723f777707c133334bc10000000000000000db0f493e0000000902020009010100090303000904040009"/>
+            <Line Type="bytes" Address="0x027aa080" Value="2f2b0509060600090808000907070009090900090a0a00092627010927280109"/>
+            <!-- animation speed: both setters halved -->
+            <Line Type="bytes" Address="0x008d0c10" Value="e9eb83ed0190909090"/>
+            <Line Type="bytes" Address="0x005e68c0" Value="e95b271c0290909090"/>
+            <!-- walk, run and other per-step speeds read from character data -->
+            <Line Type="bytes" Address="0x005a0dad" Value="e88e822002"/>
+            <Line Type="bytes" Address="0x0059cf6b" Value="e8d0c02002"/>
+            <Line Type="bytes" Address="0x0059d05e" Value="e8ddbf2002"/>
+            <!-- default walk speed 1/6 to 1/12 -->
+            <Line Type="bytes" Address="0x005860db" Value="5d3e2202"/>
+            <!-- speed set by scripts, queued speed, speed-up amount, field +0xe4 -->
+            <Line Type="bytes" Address="0x005c1eb0" Value="e92b721e02909090"/>
+            <Line Type="bytes" Address="0x005cf5ba" Value="e8519b1d02"/>
+            <Line Type="bytes" Address="0x005c1fcb" Value="e830711e02"/>
+            <Line Type="bytes" Address="0x005b028e" Value="e88d8e1f0290909090"/>
+            <!-- speed shown to animation and sound stays the same: x108 to x216 -->
+            <Line Type="bytes" Address="0x005c1e21" Value="0f811e02"/>
+            <Line Type="bytes" Address="0x005c1f22" Value="0e801e02"/>
+            <Line Type="bytes" Address="0x005ff943" Value="eda51a02"/>
+            <Line Type="bytes" Address="0x007c6e90" Value="a030fe01"/>
+            <!-- arrival test -->
+            <Line Type="bytes" Address="0x005b4076" Value="e8c5501f02909090909090"/>
+            <!-- distance moved, walk blend -->
+            <Line Type="bytes" Address="0x005ffcc3" Value="e8b8941a029090909090"/>
+            <Line Type="bytes" Address="0x005fffa7" Value="e8e4911a02"/>
+            <Line Type="bytes" Address="0x0060019d" Value="e8fe8f1a02"/>
+            <!-- turn speeds -->
+            <Line Type="bytes" Address="0x005c0110" Value="e95b8f1e029090"/>
+            <Line Type="bytes" Address="0x005c0170" Value="e91b8f1e029090"/>
+            <Line Type="bytes" Address="0x005c01d0" Value="e9db8e1e029090"/>
+            <Line Type="bytes" Address="0x005c0fea" Value="e8e1801e02"/>
+            <Line Type="bytes" Address="0x005c1011" Value="238f1e02"/>
+            <!-- timed turns -->
+            <Line Type="bytes" Address="0x005c04b4" Value="e8978c1e0290909090"/>
+            <Line Type="bytes" Address="0x005c04c4" Value="00000040"/>
+            <Line Type="bytes" Address="0x005c0871" Value="00000040"/>
+            <Line Type="bytes" Address="0x005c0cfa" Value="00000040"/>
+            <Line Type="bytes" Address="0x005c0b57" Value="02"/>
+            <Line Type="bytes" Address="0x005afaef" Value="e87c961f02909090909090"/>
+            <!-- skeleton animation: playback speed 30 to 15 -->
+            <Line Type="bytes" Address="0x00803ac0" Value="e9eb56fa01909090"/>
+            <Line Type="bytes" Address="0x008013ec" Value="5084fa01"/>
+            <Line Type="bytes" Address="0x00801693" Value="a981fa01"/>
+            <!-- skeleton animation: fast-forward in half frames -->
+            <Line Type="bytes" Address="0x00802d3b" Value="00007041"/>
+            <Line Type="bytes" Address="0x00802d63" Value="00007041"/>
+            <Line Type="bytes" Address="0x00802f03" Value="2970fa01"/>
+            <Line Type="bytes" Address="0x00802ef2" Value="3a70fa01"/>
+            <!-- skeleton animation: last frame is end - 0.5 -->
+            <Line Type="bytes" Address="0x007fdf00" Value="e8ebb2fa019090909090"/>
+            <Line Type="bytes" Address="0x00800d69" Value="e88284fa01909090909090"/>
+            <Line Type="bytes" Address="0x00800e4f" Value="e8bc83fa01909090"/>
+            <Line Type="bytes" Address="0x00805f87" Value="e86432fa0190"/>
+            <!-- skeleton animation: blend-in amount per step -->
+            <Line Type="bytes" Address="0x00800ce9" Value="e8e284fa01909090"/>
+            <!-- skeleton animation: in-between poses on half frames -->
+            <Line Type="bytes" Address="0x007ff82f" Value="e8fc99fa01909090"/>
+            <Line Type="bytes" Address="0x007ffafb" Value="e86097fa01"/>
+            <Line Type="bytes" Address="0x007ffbf5" Value="e87696fa01"/>
+            <!-- movement driven by animations -->
+            <Line Type="bytes" Address="0x0086a97e" Value="e81de9f3019090"/>
+            <Line Type="bytes" Address="0x0086a9bb" Value="e8f0e8f301"/>
+            <Line Type="bytes" Address="0x0086aa3a" Value="e881e8f301"/>
+            <!-- battle: charge bar and pause after an action last twice as many steps -->
+            <Line Type="bytes" Address="0x00575bb3" Value="e818372302"/>
+            <Line Type="bytes" Address="0x0057574e" Value="e88d3b2302"/>
+            <!-- battle: limits on how long an action may run -->
+            <Line Type="bytes" Address="0x00574612" Value="6bd23c"/>
+            <Line Type="bytes" Address="0x0057543d" Value="3d100e0000"/>
+            <Line Type="bytes" Address="0x00575452" Value="b908070000"/>
+            <Line Type="bytes" Address="0x0057545f" Value="b958020000"/>
+            <!-- battle: battle state after the last enemy, 90 to 180 steps -->
+            <Line Type="bytes" Address="0x0057856d" Value="b9b4000000"/>
+            <Line Type="bytes" Address="0x005785a4" Value="b4000000"/>
+            <!-- battle: first move of an enemy, x30 to x60 -->
+            <Line Type="bytes" Address="0x00ec32e8" Value="0000000000004e40"/>
+            <!-- battle: delays measured with the battle counter -->
+            <Line Type="bytes" Address="0x0057cf71" Value="052c010000"/>
+            <Line Type="bytes" Address="0x00587e6b" Value="416b4d2c3c"/>
+            <Line Type="bytes" Address="0x0058eb34" Value="ba58020000"/>
+            <Line Type="bytes" Address="0x0059e02e" Value="ba58020000"/>
+            <Line Type="bytes" Address="0x006da1ae" Value="4181c684030000"/>
+            <!-- battle: seven-stage countdown, 30 to 60 steps a second -->
+            <Line Type="bytes" Address="0x005a3701" Value="41be100e0000"/>
+            <Line Type="bytes" Address="0x005a3725" Value="6bf1c4"/>
+            <Line Type="bytes" Address="0x005a3728" Value="8d9432100e0000"/>
+            <!-- battle: whole seconds from the battle counter, /30 to /60 -->
+            <Line Type="bytes" Address="0x0056b3a4" Value="48c1e925"/>
+            <Line Type="bytes" Address="0x00582a86" Value="49c1e825"/>
+            <Line Type="bytes" Address="0x00583ab6" Value="48c1e825"/>
+            <!-- battle: enemy attention fades every 60 steps -->
+            <Line Type="bytes" Address="0x005a42ba" Value="4183fc3b"/>
+            <!-- battle: first second of the charge line -->
+            <Line Type="bytes" Address="0x006e1fc2" Value="83f83b"/>
+            <!-- script waits and script fades -->
+            <Line Type="bytes" Address="0x005d4eb0" Value="8d043fc3"/>
+            <Line Type="bytes" Address="0x008d19e3" Value="e80879ed01"/>
+            <!-- keeps the old length: this timer counts screen refreshes -->
+            <Line Type="bytes" Address="0x005fc0d2" Value="89f80f1f00"/>
+            <!-- status: remaining time counts down by 5 a step instead of 10 (length of an effect, and time to its next tick) -->
+            <Line Type="bytes" Address="0x006cb2b1" Value="83c0fb"/>
+            <Line Type="bytes" Address="0x006cb082" Value="83c0fb"/>
+            <!-- status: second kind of timer, 30 to 60 steps a second -->
+            <Line Type="bytes" Address="0x006c82c0" Value="6bc03c"/>
+            <Line Type="bytes" Address="0x006d42e0" Value="6bc03c"/>
+            <Line Type="bytes" Address="0x006d434e" Value="6bc03c"/>
+            <!-- status: HP and MP loss every 20 steps instead of 10 -->
+            <Line Type="bytes" Address="0x006cadec" Value="48c1ea24"/>
+            <Line Type="bytes" Address="0x006cadf0" Value="6bca146690"/>
+            <Line Type="bytes" Address="0x006cae8f" Value="48c1ea24"/>
+            <Line Type="bytes" Address="0x006cae93" Value="6bca146690"/>
+            <!-- recovery while resting, 30 to 60 steps a second -->
+            <Line Type="bytes" Address="0x006cacfb" Value="c1e815"/>
+            <Line Type="bytes" Address="0x006cacfe" Value="6bc03c"/>
+            <Line Type="bytes" Address="0x006cad13" Value="81f958020000"/>
+            <Line Type="bytes" Address="0x006cad26" Value="c1e915"/>
+            <Line Type="bytes" Address="0x006cad46" Value="b80b"/>
+            <!-- camera: turning with the right stick, and turning by itself with the centre button -->
+            <Line Type="bytes" Address="0x006ecdb0" Value="9cd10b02"/>
+            <Line Type="bytes" Address="0x006ecdfd" Value="3fd10b02"/>
+            <Line Type="bytes" Address="0x006ece1d" Value="2bd10b02"/>
+            <Line Type="bytes" Address="0x006ece6c" Value="e0d00b02"/>
+            <Line Type="bytes" Address="0x006ecea4" Value="a0d00b02"/>
+            <Line Type="bytes" Address="0x006eced9" Value="6fd00b02"/>
+            <Line Type="bytes" Address="0x006ed02a" Value="46cf0b02"/>
+            <Line Type="bytes" Address="0x006ed307" Value="45cc0b02"/>
+            <Line Type="bytes" Address="0x006ed347" Value="f9cb0b02"/>
+            <Line Type="bytes" Address="0x006ed376" Value="d2cb0b02"/>
+            <!-- camera: smaller movement per step still counts as walking, so the camera keeps following -->
+            <Line Type="bytes" Address="0x006eb0bc" Value="b8ee0b02"/>
+            <Line Type="bytes" Address="0x006eccce" Value="a6d20b02"/>
+            <!-- camera: waits 30 steps instead of 15, then swings behind a moving character at the same speed -->
+            <Line Type="bytes" Address="0x006ebc3d" Value="be1e000000"/>
+            <Line Type="bytes" Address="0x006ebc49" Value="83f81c"/>
+            <Line Type="bytes" Address="0x006ebc4f" Value="83f81d"/>
+            <Line Type="bytes" Address="0x006ebd19" Value="4fe20b02"/>
+            <Line Type="bytes" Address="0x006ebd25" Value="47e20b02"/>
+            <!-- camera: sliding along walls and other scenery -->
+            <Line Type="bytes" Address="0x006ec1c7" Value="91dd0b02"/>
+            <Line Type="bytes" Address="0x006ec1cf" Value="85dd0b02"/>
+            <Line Type="bytes" Address="0x006ec23d" Value="1fdd0b02"/>
+            <Line Type="bytes" Address="0x006ec245" Value="0fdd0b02"/>
+            <Line Type="bytes" Address="0x006ec257" Value="f9dc0b02"/>
+            <Line Type="bytes" Address="0x006ec2b0" Value="b4dc0b02"/>
+            <Line Type="bytes" Address="0x006ec2b8" Value="9cdc0b02"/>
+            <Line Type="bytes" Address="0x006ec2e3" Value="7ddc0b02"/>
+            <Line Type="bytes" Address="0x006ec2eb" Value="69dc0b02"/>
+            <Line Type="bytes" Address="0x006ec2fd" Value="4fdc0b02"/>
+            <!-- camera: height returns to normal over 60 steps -->
+            <Line Type="bytes" Address="0x006ed3cc" Value="b0cb0b02"/>
+            <Line Type="bytes" Address="0x006ed3ff" Value="81cb0b02"/>
+            <Line Type="bytes" Address="0x006ed42c" Value="83f83b"/>
+            <!-- camera: height and distance recover after an obstacle over 40 and 120 steps -->
+            <Line Type="bytes" Address="0x006ee34c" Value="28000000"/>
+            <Line Type="bytes" Address="0x006ed4f3" Value="83f828"/>
+            <Line Type="bytes" Address="0x006ed507" Value="71ca0b02"/>
+            <Line Type="bytes" Address="0x006ed54a" Value="3aca0b02"/>
+            <Line Type="bytes" Address="0x006eb815" Value="78000000"/>
+            <Line Type="bytes" Address="0x006ed57f" Value="83f878"/>
+            <Line Type="bytes" Address="0x006ed597" Value="e5c90b02"/>
+            <Line Type="bytes" Address="0x006ed5e2" Value="a2c90b02"/>
+            <!-- camera: lock-on blend over 30 steps -->
+            <Line Type="bytes" Address="0x006edfc9" Value="83f91d"/>
+            <Line Type="bytes" Address="0x006edfcc" Value="ba1e000000"/>
+            <Line Type="bytes" Address="0x006ee0dc" Value="70b70b02"/>
+            <Line Type="bytes" Address="0x006edd0e" Value="3ebb0b02"/>
+            <!-- effects: the effect clock moves 1 tick a step instead of 2 -->
+            <Line Type="bytes" Address="0x007aac60" Value="20f3ff01"/>
+            <Line Type="bytes" Address="0x007aac6d" Value="13f3ff01"/>
+            <Line Type="bytes" Address="0x007aad1c" Value="64f2ff01"/>
+            <Line Type="bytes" Address="0x007aad29" Value="57f2ff01"/>
+            <Line Type="bytes" Address="0x00913444" Value="3c6be901"/>
+            <!-- effects: longest wait for an effect, 120 to 240 steps -->
+            <Line Type="bytes" Address="0x028cbc74" Value="f0000000"/>
+            <!-- effects: new particles, and some element types, only on every other step -->
+            <Line Type="bytes" Address="0x009133c2" Value="e8695fe9019090"/>
+            <Line Type="bytes" Address="0x00701780" Value="e8cb7b0a029090909090"/>
+            <Line Type="bytes" Address="0x00713080" Value="e8eb620902909090"/>
+            <Line Type="bytes" Address="0x00713583" Value="e8285e09029090"/>
+            <!-- effects: trails keep their length -->
+            <Line Type="bytes" Address="0x0073127a" Value="e851810702909090"/>
+            <Line Type="bytes" Address="0x00770374" Value="e877900302909090"/>
+            <Line Type="bytes" Address="0x0083a2f9" Value="e872f1f601"/>
+            <Line Type="bytes" Address="0x00875f15" Value="e89635f3019090"/>
+            <!-- effects: paths given as a speed -->
+            <Line Type="bytes" Address="0x00727d79" Value="e892160802909090909090"/>
+            <Line Type="bytes" Address="0x00727e1b" Value="e82016080290909090"/>
+            <!-- effects: weapon trails: length, and fading in and out -->
+            <Line Type="bytes" Address="0x0050b8b7" Value="e854dc2902"/>
+            <Line Type="bytes" Address="0x0050b9ac" Value="e87fdb290290909090"/>
+            <Line Type="bytes" Address="0x0050c078" Value="14df2902"/>
+            <Line Type="bytes" Address="0x0050c09a" Value="f6de2902"/>
+            <!-- effects: afterimages of a character -->
+            <Line Type="bytes" Address="0x008076f5" Value="e8561efa019090"/>
+            <!-- effects: random changes and flicker, intervals doubled -->
+            <Line Type="bytes" Address="0x00772869" Value="e8326d03029090"/>
+            <Line Type="bytes" Address="0x00772963" Value="e8436c03029090"/>
+            <Line Type="bytes" Address="0x00774a69" Value="e8484b03029090"/>
+            <Line Type="bytes" Address="0x00774b63" Value="e8594a03029090"/>
+            <Line Type="bytes" Address="0x00776d3e" Value="e8892803029090"/>
+            <Line Type="bytes" Address="0x00776e47" Value="e88b2703029090"/>
+            <Line Type="bytes" Address="0x0077982e" Value="e8affd02029090"/>
+            <Line Type="bytes" Address="0x00779937" Value="e8b1fc02029090"/>
+            <Line Type="bytes" Address="0x0077c2fe" Value="e8f5d202029090"/>
+            <Line Type="bytes" Address="0x0077c407" Value="e8f7d102029090"/>
+            <Line Type="bytes" Address="0x00841c39" Value="e8d279f601909090"/>
+            <Line Type="bytes" Address="0x00843716" Value="e8055ff601909090"/>
+            <Line Type="bytes" Address="0x0071378e" Value="41837e4804"/>
+            <Line Type="bytes" Address="0x00713e34" Value="e9f757090290"/>
+            <!-- effects: rotating textures and movie textures -->
+            <Line Type="bytes" Address="0x00815b63" Value="e8083bf901"/>
+            <Line Type="bytes" Address="0x008178d0" Value="48b90000803f0000003f"/>
+            <!-- effects: waits and delays counted in steps -->
+            <Line Type="bytes" Address="0x00917db1" Value="e8ca18e90190909090"/>
+            <Line Type="bytes" Address="0x00916528" Value="e87331e9019090"/>
+            <Line Type="bytes" Address="0x009186f6" Value="e8d50fe90190"/>
+            <Line Type="bytes" Address="0x00916f1a" Value="e8b127e90190"/>
+            <Line Type="bytes" Address="0x007b21ae" Value="83c001"/>
+            <!-- effects: screen filters -->
+            <Line Type="bytes" Address="0x007a9251" Value="bf01000000"/>
+            <Line Type="bytes" Address="0x007a9323" Value="bf01000000"/>
+            <!-- controller vibration keeps its length -->
+            <Line Type="bytes" Address="0x008571fc" Value="e8df24f501909090"/>
+            <Line Type="bytes" Address="0x0085722b" Value="e8c024f50190"/>
+            <!-- characters: fading in and out, light changes, moving textures -->
+            <Line Type="bytes" Address="0x007e237b" Value="0d7cfc01"/>
+            <Line Type="bytes" Address="0x007e2403" Value="857bfc01"/>
+            <Line Type="bytes" Address="0x007e2457" Value="317bfc01"/>
+            <Line Type="bytes" Address="0x007e24b7" Value="d17afc01"/>
+            <Line Type="bytes" Address="0x007e1402" Value="e81983fc019090"/>
+            <Line Type="bytes" Address="0x007ee78d" Value="07b8fb01"/>
+            <Line Type="bytes" Address="0x007ef020" Value="e82ba7fb01"/>
+            <Line Type="bytes" Address="0x00818833" Value="42c74423e43c000000"/>
+            <Line Type="bytes" Address="0x0081878b" Value="49bd000000008988883c"/>
+            <Line Type="bytes" Address="0x00818841" Value="e81a0ff9019090"/>
+            <Line Type="bytes" Address="0x006f974b" Value="e1070b02"/>
+            <Line Type="bytes" Address="0x007c93b2" Value="c5f25905760bfe01"/>
+            <!-- messages: shown 300 steps instead of 150, short ones 24 to 60 steps -->
+            <Line Type="bytes" Address="0x0066ffa1" Value="41c787b040000000012c01"/>
+            <Line Type="bytes" Address="0x00670656" Value="3d2d010000"/>
+            <Line Type="bytes" Address="0x0067065d" Value="66b92c01"/>
+            <Line Type="bytes" Address="0x00670661" Value="6641c787b24000002c01"/>
+            <Line Type="bytes" Address="0x0067068a" Value="3d2c010000"/>
+            <Line Type="bytes" Address="0x00670c02" Value="b83c000000"/>
+            <Line Type="bytes" Address="0x00670c07" Value="c7022c010000"/>
+            <Line Type="bytes" Address="0x00ed3a94" Value="181e28323c"/>
+            <!-- messages: sliding and fading -->
+            <Line Type="bytes" Address="0x00670538" Value="83c110"/>
+            <Line Type="bytes" Address="0x006705f1" Value="83c0f8"/>
+            <Line Type="bytes" Address="0x00670606" Value="83c008"/>
+            <!-- battle: ring around a target -->
+            <Line Type="bytes" Address="0x0067d9d3" Value="d1c51202"/>
+            <Line Type="bytes" Address="0x0067da2b" Value="79c51202"/>
+            <Line Type="bytes" Address="0x0067dac2" Value="1ec51202"/>
+            <Line Type="bytes" Address="0x0067dafb" Value="9dc41202"/>
+            <Line Type="bytes" Address="0x0067dceb" Value="fdc21202"/>
+            <Line Type="bytes" Address="0x0067dd15" Value="13c31202"/>
+            <Line Type="bytes" Address="0x0067e1a0" Value="88be1202"/>
+            <Line Type="bytes" Address="0x0067df13" Value="d5c01202"/>
+            <Line Type="bytes" Address="0x0067df1b" Value="a5c01202"/>
+            <Line Type="bytes" Address="0x0067df7f" Value="41c01202"/>
+            <Line Type="bytes" Address="0x0067df8b" Value="5dc01202"/>
+            <Line Type="bytes" Address="0x0067dfd0" Value="00c01202"/>
+            <Line Type="bytes" Address="0x00680e0f" Value="e5911202"/>
+            <Line Type="bytes" Address="0x00680e24" Value="c8911202"/>
+            <Line Type="bytes" Address="0x0067da17" Value="f1c51202"/>
+            <Line Type="bytes" Address="0x006810c3" Value="41c78424440d00005077563e"/>
+            <!-- battle: round markers: turning and fading -->
+            <Line Type="bytes" Address="0x0067ef31" Value="abb01202"/>
+            <Line Type="bytes" Address="0x0067f00a" Value="c6af1202"/>
+            <Line Type="bytes" Address="0x0067eef6" Value="83c010"/>
+            <Line Type="bytes" Address="0x0067ef0c" Value="83c0f0"/>
+            <Line Type="bytes" Address="0x0067efc6" Value="80c110"/>
+            <Line Type="bytes" Address="0x0067efdb" Value="83fa0f"/>
+            <Line Type="bytes" Address="0x0067efe7" Value="80c1f0"/>
+            <Line Type="bytes" Address="0x0067f024" Value="83c008"/>
+            <Line Type="bytes" Address="0x0067f09f" Value="0410"/>
+            <Line Type="bytes" Address="0x0067f0b3" Value="83fa0f"/>
+            <Line Type="bytes" Address="0x0067f0c0" Value="04f0"/>
+            <Line Type="bytes" Address="0x0067f0d3" Value="83c008"/>
+            <Line Type="bytes" Address="0x0067f14c" Value="0410"/>
+            <Line Type="bytes" Address="0x0067f160" Value="83fa10"/>
+            <Line Type="bytes" Address="0x0067f16d" Value="04f0"/>
+            <Line Type="bytes" Address="0x0067f180" Value="83c008"/>
+            <!-- battle: lines between characters and targets -->
+            <Line Type="bytes" Address="0x00684e5d" Value="6b511202"/>
+            <Line Type="bytes" Address="0x00684f67" Value="61501202"/>
+            <Line Type="bytes" Address="0x00685014" Value="b44f1202"/>
+            <Line Type="bytes" Address="0x00684efd" Value="cb501202"/>
+            <Line Type="bytes" Address="0x00684fc3" Value="05501202"/>
+            <Line Type="bytes" Address="0x0068503f" Value="f54f1202"/>
+            <Line Type="bytes" Address="0x00685093" Value="a14f1202"/>
+            <Line Type="bytes" Address="0x00685059" Value="4f4f1202"/>
+            <Line Type="bytes" Address="0x006853b2" Value="f64b1202"/>
+            <Line Type="bytes" Address="0x006855be" Value="ea491202"/>
+            <Line Type="bytes" Address="0x006850fc" Value="b84e1202"/>
+            <Line Type="bytes" Address="0x00684f05" Value="9b501202"/>
+            <Line Type="bytes" Address="0x0068523a" Value="d64d1202"/>
+            <Line Type="bytes" Address="0x006854e2" Value="2e4b1202"/>
+            <Line Type="bytes" Address="0x006856eb" Value="25491202"/>
+            <Line Type="bytes" Address="0x006850d4" Value="83f81d"/>
+            <Line Type="bytes" Address="0x0068538c" Value="83f81e"/>
+            <Line Type="bytes" Address="0x006853ab" Value="83f81e"/>
+            <Line Type="bytes" Address="0x00685203" Value="ba1e000000"/>
+            <Line Type="bytes" Address="0x006853e7" Value="bf1e000000"/>
+            <Line Type="bytes" Address="0x006856b4" Value="ba1e000000"/>
+            <Line Type="bytes" Address="0x00685115" Value="83f814"/>
+            <Line Type="bytes" Address="0x00681e48" Value="6641c786440800002800"/>
+            <!-- battle: name and gauge panels fading, 9 to 18 steps -->
+            <Line Type="bytes" Address="0x006883ca" Value="021c1202"/>
+            <Line Type="bytes" Address="0x006883d2" Value="5a1c1202"/>
+            <!-- battle: damage numbers and text over characters -->
+            <Line Type="bytes" Address="0x0068bc4d" Value="c3e31102"/>
+            <Line Type="bytes" Address="0x0068b79e" Value="83c003"/>
+            <Line Type="bytes" Address="0x0068b7fc" Value="66bb7800"/>
+            <Line Type="bytes" Address="0x0068b81b" Value="8d4808"/>
+            <Line Type="bytes" Address="0x0068b83b" Value="83f879"/>
+            <Line Type="bytes" Address="0x0068b8ed" Value="83f859"/>
+            <Line Type="bytes" Address="0x0068b8f2" Value="6641c745125a00"/>
+            <Line Type="bytes" Address="0x0068b8d9" Value="83f878"/>
+            <Line Type="bytes" Address="0x0068b9db" Value="83c003"/>
+            <Line Type="bytes" Address="0x0068bc30" Value="83f85a"/>
+            <Line Type="bytes" Address="0x0068bc35" Value="b978000000"/>
+            <Line Type="bytes" Address="0x0068cc83" Value="66ba8800"/>
+            <Line Type="bytes" Address="0x0068cc87" Value="66b97c00"/>
+            <Line Type="bytes" Address="0x0068cde3" Value="83f859"/>
+            <Line Type="bytes" Address="0x0068cde8" Value="6641c745125a00"/>
+            <!-- battle: party panels and gauges fading -->
+            <Line Type="bytes" Address="0x0068e266" Value="80c210"/>
+            <Line Type="bytes" Address="0x0068e341" Value="80c110"/>
+            <Line Type="bytes" Address="0x0068e69e" Value="80c110"/>
+            <Line Type="bytes" Address="0x0068e79a" Value="80c110"/>
+            <Line Type="bytes" Address="0x0068e81d" Value="83c610"/>
+            <Line Type="bytes" Address="0x0068e87f" Value="83c610"/>
+            <Line Type="bytes" Address="0x0068e915" Value="83c010"/>
+            <Line Type="bytes" Address="0x0068e933" Value="83f810"/>
+            <Line Type="bytes" Address="0x0068e952" Value="83c110"/>
+            <Line Type="bytes" Address="0x0068e99d" Value="83c110"/>
+            <Line Type="bytes" Address="0x0068e9e5" Value="83c010"/>
+            <Line Type="bytes" Address="0x0068e237" Value="83c1f0"/>
+            <Line Type="bytes" Address="0x0068e3e9" Value="04f0"/>
+            <Line Type="bytes" Address="0x0068e7a9" Value="80c1f0"/>
+            <Line Type="bytes" Address="0x0068e85b" Value="83c6f0"/>
+            <Line Type="bytes" Address="0x0068e871" Value="83c6f0"/>
+            <Line Type="bytes" Address="0x0068e930" Value="8d48f0"/>
+            <Line Type="bytes" Address="0x0068e980" Value="8d41f0"/>
+            <Line Type="bytes" Address="0x0068e9cb" Value="8d41f0"/>
+            <Line Type="bytes" Address="0x0068ea04" Value="83c0f0"/>
+            <Line Type="bytes" Address="0x0068e3db" Value="83f80f"/>
+            <Line Type="bytes" Address="0x0068e836" Value="83ff0f"/>
+            <Line Type="bytes" Address="0x0068e96f" Value="83fa0f"/>
+            <Line Type="bytes" Address="0x0068e9ba" Value="83fa0f"/>
+            <Line Type="bytes" Address="0x0068e35e" Value="83c102"/>
+            <Line Type="bytes" Address="0x0068e8a5" Value="83c208"/>
+            <!-- battle: markers that fade with a character -->
+            <Line Type="bytes" Address="0x00697cda" Value="56231102"/>
+            <Line Type="bytes" Address="0x00697d00" Value="d8221102"/>
+            <Line Type="bytes" Address="0x0069e403" Value="cdbb1002"/>
+            <Line Type="bytes" Address="0x0069e42e" Value="12bc1002"/>
+            <Line Type="bytes" Address="0x0069e44e" Value="aebb1002"/>
+            <Line Type="bytes" Address="0x006949d3" Value="41c786b80000003c000000"/>
+            <!-- battle: ring where a target line lands -->
+            <Line Type="bytes" Address="0x0069ca3e" Value="bed51002"/>
+            <Line Type="bytes" Address="0x0069cad0" Value="6cd51002"/>
+            <Line Type="bytes" Address="0x0069cb49" Value="53d41002"/>
+            <Line Type="bytes" Address="0x0069cda4" Value="f8d11002"/>
+            <Line Type="bytes" Address="0x0069cb55" Value="afd41002"/>
+            <Line Type="bytes" Address="0x0069cdd6" Value="2ad21002"/>
+            <Line Type="bytes" Address="0x0069cbd5" Value="37d41002"/>
+            <Line Type="bytes" Address="0x0069cd35" Value="d7d21002"/>
+            <Line Type="bytes" Address="0x0069ce0a" Value="4ad21002"/>
+            <Line Type="bytes" Address="0x0069ce6b" Value="c74590bd1b8f3f"/>
+            <Line Type="bytes" Address="0x0069ce79" Value="c745b8bd1b8f3f"/>
+            <Line Type="bytes" Address="0x0069cf61" Value="c74590bd1b8f3f"/>
+            <Line Type="bytes" Address="0x0069cf6f" Value="c745b8bd1b8f3f"/>
+            <!-- battle: turning arrow over a target -->
+            <Line Type="bytes" Address="0x00903637" Value="8569ea01"/>
+            <Line Type="bytes" Address="0x0090374f" Value="5d68ea01"/>
+            <Line Type="bytes" Address="0x00903786" Value="9668ea01"/>
+            <Line Type="bytes" Address="0x009037d3" Value="cd67ea01"/>
+            <Line Type="bytes" Address="0x0117977c" Value="0000003d000000bd"/>
+            <!-- battle: target lines: drawing, bending, fading, trail -->
+            <Line Type="bytes" Address="0x00906467" Value="913bea01"/>
+            <Line Type="bytes" Address="0x009061ba" Value="0e3eea01"/>
+            <Line Type="bytes" Address="0x0090652e" Value="7a3aea01"/>
+            <Line Type="bytes" Address="0x00906211" Value="66b90001"/>
+            <Line Type="bytes" Address="0x00906215" Value="66be5505"/>
+            <Line Type="bytes" Address="0x00906270" Value="81c100fcffff"/>
+            <Line Type="bytes" Address="0x00906290" Value="81c1aa020000"/>
+            <Line Type="bytes" Address="0x009064e1" Value="83f807"/>
+            <Line Type="bytes" Address="0x00906510" Value="e85b32ea01909090"/>
+            <Line Type="bytes" Address="0x0090663a" Value="e85131ea01909090"/>
+            <Line Type="bytes" Address="0x01179a40" Value="00080000550500000004000033030000aa02000049020000"/>
+            <!-- battle: notices that close by themselves -->
+            <Line Type="bytes" Address="0x00906d3d" Value="83f920"/>
+            <Line Type="bytes" Address="0x0090818c" Value="83c004"/>
+            <Line Type="bytes" Address="0x009085b1" Value="83f83c"/>
+            <Line Type="bytes" Address="0x009081b8" Value="e91316ea0190909090"/>
+            <!-- menus: clock for blinking and moving parts, 1 a step instead of 2 -->
+            <Line Type="bytes" Address="0x0064615f" Value="830001"/>
+            <Line Type="bytes" Address="0x0060a716" Value="0f1f00"/>
+            <!-- target cursor: turning, waits and growing -->
+            <Line Type="bytes" Address="0x0282a460" Value="8988083de001"/>
+            <Line Type="bytes" Address="0x006e3b8b" Value="95640c02"/>
+            <Line Type="bytes" Address="0x006e3c13" Value="11640c02"/>
+            <Line Type="bytes" Address="0x006e3c1d" Value="93630c02"/>
+            <Line Type="bytes" Address="0x006e3c3e" Value="86630c02"/>
+            <Line Type="bytes" Address="0x006e48f9" Value="cf560c02"/>
+            <Line Type="bytes" Address="0x006e4911" Value="d3560c02"/>
+            <Line Type="bytes" Address="0x006e3fe9" Value="2f600c02"/>
+            <Line Type="bytes" Address="0x006e4605" Value="0f5a0c02"/>
+            <Line Type="bytes" Address="0x006e46d9" Value="3b590c02"/>
+            <Line Type="bytes" Address="0x006e4713" Value="01590c02"/>
+            <Line Type="bytes" Address="0x006e3af5" Value="48c1f925"/>
+            <Line Type="bytes" Address="0x006e3aff" Value="69c92c010000"/>
+            <Line Type="bytes" Address="0x006e3b07" Value="8d84082c010000"/>
+            <Line Type="bytes" Address="0x006e3bbf" Value="6641c74424043c00"/>
+            <Line Type="bytes" Address="0x006e3c5a" Value="6641c74424041e00"/>
+            <Line Type="bytes" Address="0x006e3b58" Value="6641c74424041e00"/>
+            <Line Type="bytes" Address="0x006e3b73" Value="6641c7442404b400"/>
+            <Line Type="bytes" Address="0x006e3c2f" Value="41c64424201e"/>
+            <Line Type="bytes" Address="0x006e2ae8" Value="83f914"/>
+            <Line Type="bytes" Address="0x006e4530" Value="6641c745047800"/>
+            <Line Type="bytes" Address="0x006e466c" Value="6641c745047800"/>
+            <Line Type="bytes" Address="0x006e46b5" Value="6641c745047800"/>
+            <Line Type="bytes" Address="0x006e45e7" Value="be78000000"/>
+            <Line Type="bytes" Address="0x006e4d68" Value="e8834a0c02909090"/>
+            <!-- gliding over 10 steps, now 20 -->
+            <Line Type="bytes" Address="0x0041295e" Value="be14000000"/>
+            <Line Type="bytes" Address="0x004129eb" Value="4183bcb47401000014"/>
+            <!-- characters: colour changes from magic and states -->
+            <Line Type="bytes" Address="0x00525b75" Value="b3442802"/>
+            <Line Type="bytes" Address="0x00525bb6" Value="12442802"/>
+            <Line Type="bytes" Address="0x00525c2f" Value="89432802"/>
+            <Line Type="bytes" Address="0x00525c50" Value="d8432802"/>
+            <Line Type="bytes" Address="0x00525c94" Value="34432802"/>
+            <Line Type="bytes" Address="0x00525d4f" Value="69422802"/>
+            <Line Type="bytes" Address="0x00525d74" Value="b4422802"/>
+            <Line Type="bytes" Address="0x00525e37" Value="91412802"/>
+            <Line Type="bytes" Address="0x00525fbf" Value="f93f2802"/>
+            <Line Type="bytes" Address="0x00525fe4" Value="44402802"/>
+            <Line Type="bytes" Address="0x005260a7" Value="213f2802"/>
+            <Line Type="bytes" Address="0x00526c3e" Value="96332802"/>
+            <Line Type="bytes" Address="0x00526ca6" Value="1a332802"/>
+            <Line Type="bytes" Address="0x00526d15" Value="bf322802"/>
+            <Line Type="bytes" Address="0x00526ed6" Value="1a312802"/>
+            <Line Type="bytes" Address="0x00526f07" Value="e9302802"/>
+            <Line Type="bytes" Address="0x00526f61" Value="d7302802"/>
+            <Line Type="bytes" Address="0x00527197" Value="912e2802"/>
+            <Line Type="bytes" Address="0x005272e8" Value="402d2802"/>
+            <Line Type="bytes" Address="0x00526c7a" Value="83f804"/>
+            <Line Type="bytes" Address="0x00526cf6" Value="83f82a"/>
+            <Line Type="bytes" Address="0x00526d51" Value="83f804"/>
+            <Line Type="bytes" Address="0x00526e0c" Value="83f80e"/>
+            <Line Type="bytes" Address="0x00526e5b" Value="83f90e"/>
+            <Line Type="bytes" Address="0x005270d4" Value="e837272802"/>
+            <Line Type="bytes" Address="0x005275ba" Value="e961222802"/>
+            <!-- faces: blend between mouth and eyelid shapes at half speed per step -->
+            <Line Type="bytes" Address="0x00812e28" Value="e8d36af901"/>
+            <!-- faces and bodies: table movements, glances, sway and lean only on every other step -->
+            <Line Type="bytes" Address="0x00516625" Value="e82a322902"/>
+            <Line Type="bytes" Address="0x00516686" Value="e8e5312902"/>
+            <Line Type="bytes" Address="0x005166e3" Value="e8a8312902"/>
+            <Line Type="bytes" Address="0x00516710" Value="e88b312902"/>
+            <Line Type="bytes" Address="0x0051673e" Value="e86d312902"/>
+            <Line Type="bytes" Address="0x005167d0" Value="e8eb302902"/>
+            <Line Type="bytes" Address="0x005167fe" Value="e8cd302902"/>
+            <Line Type="bytes" Address="0x0051682c" Value="e8af302902"/>
+            <Line Type="bytes" Address="0x0051685b" Value="e890302902"/>
+            <!-- heads and eyes: looking at something -->
+            <Line Type="bytes" Address="0x0051c24d" Value="e8bed62802"/>
+            <Line Type="bytes" Address="0x0051d4dc" Value="e83fc42802"/>
+            <Line Type="bytes" Address="0x005175f0" Value="c6431c0c"/>
+            <Line Type="bytes" Address="0x00517607" Value="d1292902"/>
+            <Line Type="bytes" Address="0x00517763" Value="c6403810"/>
+            <Line Type="bytes" Address="0x00517743" Value="8d282902"/>
+            <Line Type="bytes" Address="0x005177ba" Value="c6403910"/>
+            <Line Type="bytes" Address="0x0051779a" Value="36282902"/>
+            <Line Type="bytes" Address="0x00517843" Value="c6403a10"/>
+            <Line Type="bytes" Address="0x00517823" Value="ad272902"/>
+            <Line Type="bytes" Address="0x0051789a" Value="c6403b10"/>
+            <Line Type="bytes" Address="0x0051787a" Value="56272902"/>
+            <!-- heads: timed turns -->
+            <Line Type="bytes" Address="0x0051b0ee" Value="e83de82802"/>
+            <Line Type="bytes" Address="0x0051b0fd" Value="e83ee82802"/>
+            <Line Type="bytes" Address="0x0051b14c" Value="3cee2802"/>
+            <Line Type="bytes" Address="0x0051baf8" Value="e8d3de2802"/>
+            <Line Type="bytes" Address="0x0051bed4" Value="e807db2802"/>
+            <Line Type="bytes" Address="0x0051ba04" Value="e8e7df2802"/>
+            <!-- swaying and spinning parts, wind -->
+            <Line Type="bytes" Address="0x0051a07a" Value="e8d1f82802"/>
+            <Line Type="bytes" Address="0x0051a364" Value="e8f7f52802"/>
+            <Line Type="bytes" Address="0x0051a0b1" Value="93ff2802"/>
+            <Line Type="bytes" Address="0x0080846e" Value="e81d15fa019090"/>
+            <Line Type="bytes" Address="0x008084a5" Value="e80615fa0190909090909090"/>
+            <Line Type="bytes" Address="0x008130ef" Value="e87c68f9019090"/>
+            <Line Type="bytes" Address="0x00813531" Value="e84a64f9019090"/>
+            <!-- scene scripts: camera and screen effects given as a number of frames, fade-in -->
+            <Line Type="bytes" Address="0x006f0029" Value="039f0b02"/>
+            <Line Type="bytes" Address="0x006eec1f" Value="0db30b02"/>
+            <Line Type="bytes" Address="0x006f021e" Value="0e9d0b02"/>
+            <Line Type="bytes" Address="0x005d8bd8" Value="e8230e1d0290909090"/>
+            <!-- characters: standing, turning and idle timers -->
+            <Line Type="bytes" Address="0x007f7f95" Value="971ffb01"/>
+            <Line Type="bytes" Address="0x007f7fa3" Value="e51ffb01"/>
+            <Line Type="bytes" Address="0x007f7fe7" Value="6120fb01"/>
+            <Line Type="bytes" Address="0x007f84ee" Value="e81d15fb019090909090"/>
+            <Line Type="bytes" Address="0x007f852f" Value="e8fc14fb019090909090"/>
+            <Line Type="bytes" Address="0x007f87f1" Value="e85a12fb01"/>
+            <Line Type="bytes" Address="0x007f89a5" Value="e8b610fb01909090"/>
+            <Line Type="bytes" Address="0x007f8a6a" Value="e81110fb01"/>
+            <Line Type="bytes" Address="0x007f9468" Value="e40bfb01"/>
+            <Line Type="bytes" Address="0x007f949e" Value="ae0bfb01"/>
+            <Line Type="bytes" Address="0x007f9554" Value="fc0afb01"/>
+            <!-- hair and cloth: real movement on every other step, a halfway pose between -->
+            <Line Type="bytes" Address="0x00814398" Value="e90357f901909090"/>
+            <Line Type="bytes" Address="0x0081444b" Value="e90057f90190"/>
+            <Line Type="bytes" Address="0x0087f07d" Value="e84eacf201"/>
+            <Line Type="bytes" Address="0x0087f098" Value="e943acf201"/>
+            <!-- townspeople and other characters: turning -->
+            <Line Type="bytes" Address="0x0070014a" Value="e8a19b0a02"/>
+            <Line Type="bytes" Address="0x005c0694" Value="e867961e02"/>
+            <Line Type="bytes" Address="0x005c0b31" Value="c740587cd9a03d"/>
+            <Line Type="bytes" Address="0x00700297" Value="e8749a0a02"/>
+            <Line Type="bytes" Address="0x007002c8" Value="e8539a0a02"/>
+            <Line Type="bytes" Address="0x005ffa99" Value="cba51a02"/>
+            <!-- characters: following the slope of the ground -->
+            <Line Type="bytes" Address="0x0051e43e" Value="e8edb8280290909090"/>
+            <Line Type="bytes" Address="0x0051e4ea" Value="e841b8280290909090"/>
+            <Line Type="bytes" Address="0x0051e19a" Value="e8d1bb280290"/>
+            <!-- scene scripts: colour changes, animated textures, shaking, picture fades -->
+            <Line Type="bytes" Address="0x005e6fd5" Value="e8a62d1c0290"/>
+            <Line Type="bytes" Address="0x005e7013" Value="e8782d1c029090"/>
+            <Line Type="bytes" Address="0x006be74e" Value="e94db60e0290909090"/>
+            <Line Type="bytes" Address="0x006f4383" Value="e8385a0b029090909090"/>
+            <Line Type="bytes" Address="0x006f43b6" Value="e8255a0b029090909090"/>
+            <Line Type="bytes" Address="0x006f43e9" Value="e8125a0b029090909090"/>
+            <Line Type="bytes" Address="0x006f441c" Value="e8ff590b029090909090"/>
+            <Line Type="bytes" Address="0x006f444f" Value="e8ec590b029090909090"/>
+            <Line Type="bytes" Address="0x006f4482" Value="e8d9590b029090909090"/>
+            <Line Type="bytes" Address="0x006f44bb" Value="e8c0590b029090909090"/>
+            <Line Type="bytes" Address="0x006f44fb" Value="e8a0590b029090909090"/>
+            <Line Type="bytes" Address="0x004ca220" Value="e99bfc2d029090"/>
+            <!-- credits and title screen -->
+            <Line Type="bytes" Address="0x00920d81" Value="e94a91e80190909090"/>
+            <Line Type="bytes" Address="0x0064607b" Value="e8703e1602"/>
+            <Line Type="bytes" Address="0x006460e7" Value="e8043e1602"/>
+            <Line Type="bytes" Address="0x006460ca" Value="e8313e160290"/>
+            <!-- controller vibration patterns -->
+            <Line Type="bytes" Address="0x006faf80" Value="8d9188130000"/>
+            <Line Type="bytes" Address="0x004f9cbd" Value="e84e022b02"/>
+            <Line Type="bytes" Address="0x004fa8c1" Value="e84af62a02"/>
+            <Line Type="bytes" Address="0x004faafa" Value="e811f42a02"/>
+        </PatchList>
+    </Metadata>
+</Patch>
